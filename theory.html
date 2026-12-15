@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Теория по заданиям ОГЭ по информатике: краткие объяснения, формулы и примеры.">
+  <title>Теория — ОГЭ по информатике</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="На главную">
+        <span class="brand-mark">ОГЭ</span>
+        <span class="brand-text">Информатика</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="index.html">Главная</a>
+        <a class="nav-link is-active" href="theory.html">Теория</a>
+        <a class="nav-link" href="tasks.html">Практика</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Справочник по заданиям</p>
+        <h1>Теория</h1>
+        <p class="lead">Короткие конспекты по ключевым темам ОГЭ. Не заменяют учебник, но помогают быстро вспомнить идею и формулу перед решением задач.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container theory-layout">
+        <aside class="toc" aria-label="Оглавление">
+          <p class="toc-title">Темы</p>
+          <nav class="toc-nav">
+            <a href="#t1">1. Информация и кодирование</a>
+            <a href="#t2">2. Шифры и соответствия</a>
+            <a href="#t3">3. Логические выражения</a>
+            <a href="#t4">4. Графы и пути</a>
+            <a href="#t6">6. Алгоритмы и исполнители</a>
+            <a href="#t7">7. Адреса и ссылки</a>
+            <a href="#t8">8. Поисковые запросы</a>
+            <a href="#t10">10. Системы счисления</a>
+            <a href="#t16">16. Программирование</a>
+          </nav>
+        </aside>
+
+        <div class="theory-content">
+          <article class="theory-block" id="t1">
+            <div class="theory-head">
+              <span class="topic-num">01</span>
+              <h2>Информация и кодирование</h2>
+            </div>
+            <p>В задачах на кодирование важно различать <strong>бит</strong> и <strong>байт</strong>, а также понимать, сколько памяти занимает один символ.</p>
+            <div class="formula-box">
+              <p><strong>1 байт = 8 бит</strong></p>
+              <p><strong>1 Кбайт = 1024 байта</strong> (в заданиях ОГЭ обычно используют степени двойки)</p>
+              <p><strong>Объём сообщения</strong> = количество символов × вес одного символа</p>
+            </div>
+            <p>Если кодировка равномерная, каждый символ кодируется одинаковым числом бит. Например, при алфавите из 32 символов на один символ нужно 5 бит, потому что <code>2⁵ = 32</code>.</p>
+            <p class="example"><span class="example-label">Пример.</span> Сообщение из 40 символов в кодировке, где 1 символ = 16 бит (2 байта), занимает 40 × 2 = 80 байт.</p>
+          </article>
+
+          <article class="theory-block" id="t2">
+            <div class="theory-head">
+              <span class="topic-num">02</span>
+              <h2>Шифры и соответствия</h2>
+            </div>
+            <p>В таких заданиях буквы заменяются кодами. Нужно восстановить исходное слово так, чтобы расшифровка была <strong>однозначной</strong>.</p>
+            <ul class="plain-list">
+              <li>Проверяйте, не может ли одна и та же последовательность цифр читаться двумя способами.</li>
+              <li>Часто помогает двигаться слева направо и отсекать варианты, которые приводят к тупику.</li>
+              <li>Если в условии сказано «только одна расшифровка», это ключевое ограничение — используйте его.</li>
+            </ul>
+            <p class="example"><span class="example-label">Подсказка.</span> Выпишите возможные разбиения кода на части по длинам имеющихся буквенных кодов. Лишние ветки быстро отпадут.</p>
+          </article>
+
+          <article class="theory-block" id="t3">
+            <div class="theory-head">
+              <span class="topic-num">03</span>
+              <h2>Логические выражения</h2>
+            </div>
+            <p>Логика в ОГЭ строится на трёх операциях: <strong>НЕ</strong>, <strong>И</strong>, <strong>ИЛИ</strong>.</p>
+            <div class="formula-box">
+              <p><strong>НЕ</strong> — меняет значение на противоположное.</p>
+              <p><strong>И</strong> — истинно, только когда истинны оба условия.</p>
+              <p><strong>ИЛИ</strong> — истинно, когда истинно хотя бы одно условие.</p>
+            </div>
+            <p>Удобно проверять число/утверждение по частям. Сначала вычислите внутренние сравнения, затем примените НЕ, потом И, потом ИЛИ (если скобки не меняют порядок).</p>
+            <p class="example"><span class="example-label">Пример.</span> «НЕ (x &lt; 6) И (x нечётное)» истинно для x = 7, 9, 11, ... — то есть x не меньше 6 и при этом нечётное.</p>
+          </article>
+
+          <article class="theory-block" id="t4">
+            <div class="theory-head">
+              <span class="topic-num">04</span>
+              <h2>Графы и пути</h2>
+            </div>
+            <p>Граф — это схема из пунктов (вершин) и дорог (рёбер). В задании обычно дана таблица расстояний и нужно найти длину кратчайшего пути.</p>
+            <ul class="plain-list">
+              <li>Аккуратно перенесите связи из таблицы в схему или держите их перед глазами.</li>
+              <li>Переберите все допустимые маршруты из начального пункта в конечный.</li>
+              <li>Складывайте длины рёбер и выбирайте минимальную сумму.</li>
+            </ul>
+            <p class="example"><span class="example-label">Важно.</span> «Кратчайший» по условию обычно означает наименьшую сумму длин дорог, а не наименьшее число пунктов.</p>
+          </article>
+
+          <article class="theory-block" id="t6">
+            <div class="theory-head">
+              <span class="topic-num">06</span>
+              <h2>Алгоритмы и исполнители</h2>
+            </div>
+            <p>Исполнитель умеет выполнять команды. Ваша задача — понять, как программа меняет число или положение исполнителя.</p>
+            <ul class="plain-list">
+              <li>Выполняйте команды по шагам, фиксируя промежуточный результат.</li>
+              <li>Если есть неизвестное число <code>b</code>, составьте уравнение по результату работы программы.</li>
+              <li>Проверяйте ответ обратным прогоном.</li>
+            </ul>
+            <p class="example"><span class="example-label">Пример.</span> Программа «1: прибавь 2; 2: умножь на b» имеет вид 12111. Проследите значение от начального числа к конечному и решите полученное уравнение.</p>
+          </article>
+
+          <article class="theory-block" id="t7">
+            <div class="theory-head">
+              <span class="topic-num">07</span>
+              <h2>Адреса и ссылки</h2>
+            </div>
+            <p>Адрес файла в интернете (URL) собирается из частей: протокол, имя сервера, путь к файлу.</p>
+            <div class="formula-box code-like">
+              <p>протокол://сервер/путь/имя_файла</p>
+              <p><span class="muted">например:</span> https://example.ru/docs/task.pdf</p>
+            </div>
+            <p>В заданиях фрагменты адреса даны вперемешку. Обращайте внимание на то, где ставится <code>://</code>, а где — <code>/</code>.</p>
+            <p class="example"><span class="example-label">Типичная ловушка.</span> Протокол идёт первым, после него <code>://</code>, затем сервер, затем путь.</p>
+          </article>
+
+          <article class="theory-block" id="t8">
+            <div class="theory-head">
+              <span class="topic-num">08</span>
+              <h2>Поисковые запросы</h2>
+            </div>
+            <p>Запросы в поиске удобно представлять кругами Эйлера. Каждый круг — страницы по одному слову.</p>
+            <div class="formula-box">
+              <p><strong>А | Б</strong> (ИЛИ) — страницы, где есть А, или Б, или оба слова.</p>
+              <p><strong>А &amp; Б</strong> (И) — только страницы, где есть оба слова.</p>
+              <p><strong>N(A | B) = N(A) + N(B) − N(A &amp; B)</strong></p>
+            </div>
+            <p>Эта формула — основа большинства задач на запросы. Из неё можно выразить любую неизвестную часть.</p>
+            <p class="example"><span class="example-label">Пример.</span> Рыбак | Рыбка = 780, Рыбак = 260, Рыбак &amp; Рыбка = 50. Тогда Рыбка = 780 − 260 + 50 = 570.</p>
+          </article>
+
+          <article class="theory-block" id="t10">
+            <div class="theory-head">
+              <span class="topic-num">10</span>
+              <h2>Системы счисления</h2>
+            </div>
+            <p>Нужно уметь переводить числа между десятичной, двоичной, восьмеричной и шестнадцатеричной системами.</p>
+            <div class="formula-box">
+              <p><strong>Из любой системы в десятичную:</strong> сумма цифр × основание в степени позиции.</p>
+              <p><strong>Из десятичной в другую:</strong> деление на основание с записью остатков снизу вверх.</p>
+            </div>
+            <p class="example"><span class="example-label">Пример.</span> 1011₂ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8 + 0 + 2 + 1 = 11₁₀.</p>
+            <p>Для сравнения чисел в разных системах удобнее всего перевести все в десятичную или все в одну систему.</p>
+          </article>
+
+          <article class="theory-block" id="t16">
+            <div class="theory-head">
+              <span class="topic-num">16</span>
+              <h2>Программирование</h2>
+            </div>
+            <p>В задании 16 нужно написать короткую программу. Обычно она читает числа, обрабатывает их в цикле и выводит результат.</p>
+            <ul class="plain-list">
+              <li>Внимательно прочитайте, что именно считается: количество, сумма, максимум, минимум.</li>
+              <li>Определите условие отбора (например, «число кратно 3» или «число оканчивается на 4»).</li>
+              <li>Проверьте программу на примере из условия и на «крайних» случаях.</li>
+            </ul>
+            <div class="formula-box code-like">
+<pre><code># Пример: сколько из n чисел кратны 5
+n = int(input())
+count = 0
+for i in range(n):
+    x = int(input())
+    if x % 5 == 0:
+        count += 1
+print(count)</code></pre>
+            </div>
+            <p class="example"><span class="example-label">Совет.</span> На экзамене не нужен «красивый» код. Нужен рабочий и понятный.</p>
+          </article>
+
+          <div class="theory-cta">
+            <p>Теорию удобнее закреплять сразу на задачах.</p>
+            <a class="btn btn-primary" href="tasks.html">Перейти к практике</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p class="footer-brand"><span class="brand-mark">ОГЭ</span> Информатика</p>
+      <p class="footer-note">Учебный материал. Актуальную демоверсию и спецификацию смотрите на <a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory" target="_blank" rel="noopener noreferrer">сайте ФИПИ</a>.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
